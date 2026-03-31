@@ -3,7 +3,7 @@
  * Plugin Name: Complianz - Terms and Conditions
  * Plugin URI: https://wordpress.org/plugins/complianz-terms-conditions
  * Description: Plugin from Complianz to generate Terms & Conditions for your website.
- * Version: 1.2.5
+ * Version: 1.2.6
  * Requires at least: 5.7
  * Requires PHP: 7.2
  * Text Domain: complianz-terms-conditions
@@ -97,16 +97,14 @@ if (!class_exists('COMPLIANZ_TC')) {
             define('cmplz_tc_plugin', plugin_basename(__FILE__));
             define('cmplz_tc_plugin_file', __FILE__);
             $debug = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) ? time() : '';
-            define('cmplz_tc_version', '1.2.5' . $debug);
+            define('cmplz_tc_version', '1.2.6' . $debug);
         }
 
         private function includes()
         {
             require_once(cmplz_tc_path . 'class-document.php');
-
-	        /* Gutenberg block */
             if (cmplz_tc_uses_gutenberg()) {
-                require_once plugin_dir_path(__FILE__) . 'src/block.php';
+                require_once plugin_dir_path(__FILE__) . 'gutenberg/block.php';
             }
 	        require_once plugin_dir_path( __FILE__ ) . 'rest-api/rest-api.php';
 
